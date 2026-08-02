@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { ONE_OFF_TIERS, PRICING } from '../data/content'
+import { startOneOffCheckout, startPlanCheckout } from '../lib/checkout'
 
 /** Price ÷ videos. Arithmetic on the client's own numbers, not a claim. */
 function perVideo(plan) {
@@ -11,8 +12,24 @@ function perVideo(plan) {
 export default function Pricing() {
   const scope = useReveal({ stagger: 0.05 })
   const [tierIndex, setTierIndex] = useState(0)
+  // `pending` holds whichever button is mid-request so only that one spins.
+  const [pending, setPending] = useState(null)
+  const [error, setError] = useState(null)
 
   const tier = ONE_OFF_TIERS[tierIndex]
+
+  const buy = (key, run) => async () => {
+    setError(null)
+    setPending(key)
+    try {
+      await run()
+      // On success the browser is redirected to Stripe, so this never resolves
+      // back into a normal render — no need to clear `pending` on the happy path.
+    } catch (err) {
+      setError(err.message)
+      setPending(null)
+    }
+  }
   const cheapestPlan = useMemo(
     () => PRICING.reduce((a, b) => (a.priceValue / a.volume <= b.priceValue / b.volume ? a : b)),
     []
@@ -99,10 +116,26 @@ export default function Pricing() {
             </div>
 
             <div className="mt-9">
-              <a href="#booking" className="btn-ink w-full hover:scale-[1.02]" data-cursor="Order">
-                Order this video
-              </a>
-              {tier.price > cheapestPerVideo && (
+              <button
+                onClick={buy('one-off', () => startOneOffCheckout(tierIndex))}
+                disabled={pending === 'one-off'}
+                className="btn-ink w-full hover:scale-[1.02] disabled:opacity-60"
+                data-cursor="Order"
+              >
+                {pending === 'one-off' ? 'Opening checkout…' : `Pay £${tier.price}`}
+              </button>
+
+              {error && (
+                <p className="mt-4 text-[12px] leading-[1.5] text-ink" role="alert">
+                  {error}{' '}
+                  <a href="#booking" className="underline">
+                    Send an enquiry instead
+                  </a>
+                  .
+                </p>
+              )}
+
+              {!error && tier.price > cheapestPerVideo && (
                 <p className="mt-4 font-mono text-[10px] uppercase leading-[1.6] tracking-wider2 text-ink/70">
                   {cheapestPlan.name} plan works out at {perVideo(cheapestPlan)} a video
                 </p>
@@ -168,15 +201,16 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <a
-                href="#booking"
-                className={`mt-10 inline-flex items-center justify-center px-8 py-4 font-mono text-[12px] font-semibold uppercase tracking-wider2 transition-transform duration-200 hover:scale-[1.02] ${
+              <button
+                onClick={buy(plan.id, () => startPlanCheckout(plan.id))}
+                disabled={pending === plan.id}
+                className={`mt-10 inline-flex items-center justify-center px-8 py-4 font-mono text-[12px] font-semibold uppercase tracking-wider2 transition-transform duration-200 hover:scale-[1.02] disabled:opacity-60 ${
                   plan.featured ? 'bg-gold text-ink' : 'border border-ink text-ink hover:bg-ink hover:text-paper'
                 }`}
                 data-cursor="Start"
               >
-                {plan.cta}
-              </a>
+                {pending === plan.id ? 'Opening checkout…' : plan.cta}
+              </button>
             </div>
           ))}
         </div>

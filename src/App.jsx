@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import Cursor from './components/Cursor'
+import CheckoutBanner from './components/CheckoutBanner'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import PriceBand from './components/PriceBand'
@@ -69,6 +70,7 @@ export default function App() {
       <Loader done={ready} />
       <Cursor />
       <Nav />
+      <CheckoutBanner />
       <main>
         <Hero />
         <PriceBand />
