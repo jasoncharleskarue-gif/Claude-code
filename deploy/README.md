@@ -1,14 +1,19 @@
-# Server routes
+# Deployment files
 
-These two files are the server half of Stripe Checkout. They are **not** part of
-the Vite SPA build — that build is static and has no server. They are copied into
-the server-rendered deployment (React 19 + TanStack Start on a Cloudflare Worker),
-where `/api/checkout` actually exists:
+Everything the server-rendered deployment needs that the static Vite SPA does
+not. `npm run build` ignores this directory entirely; it is copied into the
+TanStack Start app (React 19 on a Cloudflare Worker) at deploy time:
 
 | This repo | Deployment path |
 | --- | --- |
-| `server/pricing.server.ts` | `app/src/lib/pricing.server.ts` |
-| `server/api-checkout.ts` | `app/src/routes/api/checkout.ts` |
+| `deploy/site.css` | `app/src/site/site.css` |
+| `deploy/pricing.server.ts` | `app/src/lib/pricing.server.ts` |
+| `deploy/api-checkout.ts` | `app/src/routes/api/checkout.ts` |
+
+`site.css` is the Tailwind **v4** (`@theme`) form of `src/index.css`, which is
+Tailwind **v3** (`@apply`) — the SPA and the deployment run different Tailwind
+majors. Change a colour or a component class in one and you must change it in
+the other.
 
 ## Why the prices live here twice
 

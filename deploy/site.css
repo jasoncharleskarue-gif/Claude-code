@@ -1,0 +1,187 @@
+/* PROPERTYANIMATIONS brand layer — white base, one gold accent.
+ *
+ * This is the Tailwind v4 (`@theme`) equivalent of src/index.css, which is
+ * Tailwind v3 (`@apply`). The SPA build uses index.css; the server-rendered
+ * deployment uses this file. They must describe the same design — if you change
+ * a colour or a component class in one, change it in the other.
+ *
+ * Component classes are written as plain CSS rather than @apply so nothing
+ * depends on utility resolution order against the host scaffold's stylesheet.
+ */
+
+@theme {
+  --color-paper: #ffffff;
+  --color-paper-soft: #f7f5f1;
+  --color-paper-line: #e6e1d7;
+  --color-paper-mute: #cfc8b8;
+
+  --color-ink: #12110f;
+  --color-ink-dim: #63605a;
+
+  /* `gold` fills (ink always sits on top). `gold-deep` is the only gold used
+     for text on white — it clears 4.5:1 contrast, the bright one doesn't. */
+  --color-gold: #c8a02c;
+  --color-gold-deep: #8a6b14;
+  --color-gold-soft: #f3ead0;
+
+  --font-display: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --tracking-tightest: -0.055em;
+  --tracking-wider2: 0.22em;
+
+  --container-grid: 1440px;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: #12110f;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: #cfc8b8 #ffffff;
+}
+
+::selection {
+  background: #c8a02c;
+  color: #12110f;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+.display {
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #63605a;
+}
+
+.rule {
+  height: 1px;
+  width: 100%;
+  background: #e6e1d7;
+}
+
+.btn-gold,
+.btn-ink,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  transition: transform 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-gold {
+  background: #c8a02c;
+  color: #12110f;
+}
+.btn-ink {
+  background: #12110f;
+  color: #ffffff;
+}
+.btn-ghost {
+  border: 1px solid #cfc8b8;
+  color: #12110f;
+}
+.btn-ghost:hover {
+  border-color: #c8a02c;
+  color: #8a6b14;
+}
+
+.field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #cfc8b8;
+  background: transparent;
+  padding-block: 1rem;
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  color: #12110f;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field:focus {
+  border-color: #c8a02c;
+}
+.field::placeholder {
+  color: rgb(99 96 90 / 0.5);
+}
+select.field option {
+  background: #ffffff;
+  color: #12110f;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #63605a;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  will-change: transform, opacity;
+}
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-line {
+    transform: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc8b8;
+}
