@@ -4,8 +4,9 @@
 
 @layer base {
   :root {
-    --acid: #ccff02;
-    --ink: #0a0a0b;
+    --gold: #c8a02c;
+    --gold-deep: #8a6b14;
+    --paper: #ffffff;
   }
 
   * {
@@ -18,15 +19,15 @@
   }
 
   body {
-    @apply bg-ink text-bone font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
     margin: 0;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: var(--acid);
-    color: #0a0a0b;
+    background: var(--gold);
+    color: #12110f;
   }
 
   /* Hide the native cursor on pointer devices — we draw our own. */
@@ -50,32 +51,37 @@
   }
 
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-wider2 text-bone-dim;
+    @apply font-mono text-[11px] uppercase tracking-wider2 text-ink-dim;
   }
 
   .rule {
-    @apply h-px w-full bg-ink-line;
+    @apply h-px w-full bg-paper-line;
   }
 
-  .btn-acid {
-    @apply inline-flex items-center justify-center gap-3 bg-acid px-8 py-4 font-mono text-[12px]
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-3 bg-gold px-8 py-4 font-mono text-[12px]
            font-semibold uppercase tracking-wider2 text-ink transition-transform duration-200;
   }
 
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-3 bg-ink px-8 py-4 font-mono text-[12px]
+           font-semibold uppercase tracking-wider2 text-paper transition-transform duration-200;
+  }
+
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-3 border border-ink-mute px-8 py-4 font-mono
-           text-[12px] font-semibold uppercase tracking-wider2 text-bone transition-colors duration-200
-           hover:border-acid hover:text-acid;
+    @apply inline-flex items-center justify-center gap-3 border border-paper-mute px-8 py-4 font-mono
+           text-[12px] font-semibold uppercase tracking-wider2 text-ink transition-colors duration-200
+           hover:border-gold hover:text-gold-deep;
   }
 
   .field {
-    @apply w-full border-b border-ink-mute bg-transparent py-4 font-sans text-[15px] text-bone
-           outline-none transition-colors duration-200 placeholder:text-bone-dim/60
-           focus:border-acid;
+    @apply w-full border-b border-paper-mute bg-transparent py-4 font-sans text-[15px] text-ink
+           outline-none transition-colors duration-200 placeholder:text-ink-dim/50
+           focus:border-gold;
   }
 
   .field-label {
-    @apply mb-1 block font-mono text-[10px] uppercase tracking-wider2 text-bone-dim;
+    @apply mb-1 block font-mono text-[10px] uppercase tracking-wider2 text-ink-dim;
   }
 }
 
@@ -102,22 +108,20 @@
   }
 }
 
-/* Native select needs help matching the rest of the form. */
 select.field option {
-  background: #101012;
-  color: #f2f0ec;
+  background: #ffffff;
+  color: #12110f;
 }
 
-/* Firefox scrollbar */
 html {
-  scrollbar-color: #2a2a2e #0a0a0b;
+  scrollbar-color: #cfc8b8 #ffffff;
 }
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0b;
+  background: #ffffff;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2e;
+  background: #cfc8b8;
 }

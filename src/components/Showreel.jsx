@@ -63,35 +63,18 @@ export default function Showreel() {
       tl.to({}, { duration: 0.06 })
 
       // Beat 2 — the snap. Short window, expo ease: it arrives, it doesn't grow.
-      tl.to(
-        frame.current,
-        { scale: 1, borderRadius: 0, duration: 0.14, ease: 'expo.inOut' },
-        0.06
-      )
-        .to(
-          headTop.current,
-          { yPercent: -100, duration: 0.14, ease: 'expo.inOut' },
-          0.06
-        )
-        .to(
-          headBottom.current,
-          { yPercent: 100, duration: 0.14, ease: 'expo.inOut' },
-          0.06
-        )
+      tl.to(frame.current, { scale: 1, borderRadius: 0, duration: 0.14, ease: 'expo.inOut' }, 0.06)
+        .to(headTop.current, { yPercent: -100, duration: 0.14, ease: 'expo.inOut' }, 0.06)
+        .to(headBottom.current, { yPercent: 100, duration: 0.14, ease: 'expo.inOut' }, 0.06)
         // The accent line races out to full width and rides up to the frame's
         // new top edge, so it marks the expansion instead of bisecting the shot.
-        .to(
-          accentLine.current,
-          { scaleX: 1, top: '72px', duration: 0.14, ease: 'expo.inOut' },
-          0.06
-        )
+        .to(accentLine.current, { scaleX: 1, top: '72px', duration: 0.14, ease: 'expo.inOut' }, 0.06)
         .to('.reel-chrome', { opacity: 1, duration: 0.06 }, 0.16)
 
       // Beat 3 — hold full-bleed. The remaining scroll distance is what gives
       // the reel room to run at natural speed before the pin releases.
       tl.to({}, { duration: 0.8 })
 
-      // Subtle parallax on the plate behind the frame.
       gsap.to(bgPlate.current, {
         yPercent: -14,
         ease: 'none',
@@ -124,7 +107,6 @@ export default function Showreel() {
 
     v.addEventListener('timeupdate', onTimeUpdate)
 
-    // Autoplay is muted + playsInline, but some browsers still need the nudge.
     const tryPlay = () => {
       const p = v.play()
       if (p && typeof p.catch === 'function') p.catch(() => {})
@@ -143,15 +125,14 @@ export default function Showreel() {
   const cut = REEL_CUTS[active]
 
   return (
-    <section id="showreel" ref={section} className="relative h-[440vh] bg-ink">
-      <div className="reel-stage sticky top-0 h-screen w-full overflow-hidden">
-        {/* Line-drawing plate behind the frame — parallaxes on scroll */}
+    <section id="showreel" ref={section} className="relative h-[440vh] bg-paper">
+      <div className="reel-stage sticky top-0 h-screen w-full overflow-hidden bg-paper">
         <img
           ref={bgPlate}
           src={ASSETS.textures.lines}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-[130%] w-full object-cover opacity-[0.14]"
+          className="pointer-events-none absolute inset-0 h-[130%] w-full object-cover opacity-[0.06] invert"
         />
 
         {/* Split headline. Type never sits on the footage — it lives above and
@@ -159,9 +140,9 @@ export default function Showreel() {
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 overflow-hidden">
           <div ref={headTop} className="shell pt-[86px]">
             <div className="flex items-end justify-between gap-6">
-              <h2 className="display text-[clamp(2.6rem,8.4vw,7.6rem)]">The reel</h2>
-              <span className="hidden pb-3 font-mono text-[11px] uppercase tracking-wider2 text-bone-dim md:block">
-                4 categories · 20 sec · hard cuts
+              <h2 className="display text-[clamp(2.4rem,7.8vw,7rem)]">Every type</h2>
+              <span className="hidden pb-3 font-mono text-[11px] uppercase tracking-wider2 text-ink-dim md:block">
+                4 examples · 20 sec
               </span>
             </div>
           </div>
@@ -170,8 +151,10 @@ export default function Showreel() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 overflow-hidden">
           <div ref={headBottom} className="shell pb-[46px]">
             <div className="flex items-start justify-between gap-6">
-              <h2 className="display text-[clamp(1.8rem,5.2vw,4.4rem)] text-acid">Everything we shoot</h2>
-              <span className="hidden pt-3 text-right font-mono text-[11px] uppercase tracking-wider2 text-bone-dim md:block">
+              <h2 className="display text-[clamp(1.7rem,4.8vw,4.1rem)] text-gold-deep">
+                One price per size
+              </h2>
+              <span className="hidden pt-3 text-right font-mono text-[11px] uppercase tracking-wider2 text-ink-dim md:block">
                 Scroll to open
               </span>
             </div>
@@ -181,7 +164,7 @@ export default function Showreel() {
         {/* The frame. Scroll scales this — nothing inside it is ever seeked. */}
         <div
           ref={frame}
-          className="absolute inset-0 z-10 overflow-hidden bg-black will-change-transform"
+          className="absolute inset-0 z-10 overflow-hidden bg-paper-soft will-change-transform"
           style={{ transform: 'scale(0.32)', borderRadius: '14px' }}
         >
           <video
@@ -194,15 +177,13 @@ export default function Showreel() {
             loop
             playsInline
             preload="auto"
-            aria-label="PROPERTYANIMATIONS showreel: luxury estate, family residential, commercial and hospitality"
+            aria-label="Example animations: luxury estate, family residential, commercial and hospitality"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/35" />
         </div>
 
-        {/* Thin accent line tracking the expansion */}
         <div
           ref={accentLine}
-          className="absolute left-0 z-30 h-px w-full origin-left bg-acid"
+          className="absolute left-0 z-30 h-px w-full origin-left bg-gold"
           style={{ transform: 'scaleX(0)', top: '34%' }}
         />
 
@@ -210,25 +191,27 @@ export default function Showreel() {
         <div className="reel-chrome pointer-events-none absolute inset-0 z-30 opacity-0">
           {/* Data card, bottom-left. Cuts out and in with the footage. */}
           <div className="absolute bottom-9 left-6 w-[min(430px,78vw)] md:left-10">
-            <div className="border-l-2 border-acid bg-ink/72 py-1 pl-5 backdrop-blur-sm">
+            <div className="border-l-2 border-gold bg-paper/92 py-4 pl-5 pr-4 backdrop-blur-sm">
               <div className="flex items-baseline gap-4">
-                <span className="font-mono text-[13px] font-semibold leading-none text-acid">{cut.cut}</span>
-                <span className="font-mono text-[10px] uppercase leading-none tracking-wider2 text-bone-dim">
+                <span className="font-mono text-[13px] font-semibold leading-none text-gold-deep">
+                  {cut.cut}
+                </span>
+                <span className="font-mono text-[10px] uppercase leading-none tracking-wider2 text-ink-dim">
                   {cut.label}
                 </span>
               </div>
 
-              <div className="display mt-3 text-[clamp(2rem,4.6vw,3.6rem)] leading-[0.9]">{cut.figure}</div>
+              <div className="display mt-3 text-[clamp(1.9rem,4.4vw,3.4rem)] text-ink">{cut.figure}</div>
 
-              <p className="mb-2 mt-3 max-w-[330px] text-[13px] leading-[1.45] text-bone-dim">{cut.line}</p>
+              <p className="mt-3 max-w-[330px] text-[13px] leading-[1.45] text-ink-dim">{cut.line}</p>
             </div>
 
             {/* Position within the current cut — driven by the video clock */}
             <div className="mt-3 flex items-center gap-2">
               {REEL_TIMESTAMPS.map((_, i) => (
-                <div key={i} className="h-[2px] flex-1 bg-ink-mute">
+                <div key={i} className="h-[2px] flex-1 bg-paper/70">
                   <div
-                    className="h-full bg-acid"
+                    className="h-full bg-gold"
                     style={{
                       width: i < active ? '100%' : i === active ? `${cutProgress * 100}%` : '0%',
                     }}
@@ -238,10 +221,11 @@ export default function Showreel() {
             </div>
           </div>
 
-          {/* Runtime readout, bottom-right */}
           <div className="absolute bottom-9 right-6 hidden text-right md:block md:right-10">
-            <div className="font-mono text-[10px] uppercase tracking-wider2 text-bone-dim">Master runtime</div>
-            <div className="display mt-1 text-[26px]">{REEL_DURATION.toFixed(1)}s</div>
+            <div className="bg-paper/92 px-3 py-2 backdrop-blur-sm">
+              <div className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">Runtime</div>
+              <div className="display mt-1 text-[24px] text-ink">{REEL_DURATION.toFixed(1)}s</div>
+            </div>
           </div>
         </div>
       </div>

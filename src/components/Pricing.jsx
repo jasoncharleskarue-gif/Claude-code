@@ -1,83 +1,167 @@
+import { useMemo, useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
-import { PRICING } from '../data/content'
+import { ONE_OFF_TIERS, PRICING } from '../data/content'
+
+/** Price ÷ videos. Arithmetic on the client's own numbers, not a claim. */
+function perVideo(plan) {
+  const v = plan.priceValue / plan.volume
+  return v % 1 === 0 ? `£${v}` : `£${v.toFixed(2)}`
+}
 
 export default function Pricing() {
-  const scope = useReveal({ stagger: 0.07 })
+  const scope = useReveal({ stagger: 0.05 })
+  const [tierIndex, setTierIndex] = useState(0)
+
+  const tier = ONE_OFF_TIERS[tierIndex]
+  const cheapestPlan = useMemo(
+    () => PRICING.reduce((a, b) => (a.priceValue / a.volume <= b.priceValue / b.volume ? a : b)),
+    []
+  )
+  const cheapestPerVideo = cheapestPlan.priceValue / cheapestPlan.volume
 
   return (
-    <section id="pricing" ref={scope} className="border-t border-ink-line bg-ink py-24 md:py-32">
+    <section id="pricing" ref={scope} className="border-t border-paper-line bg-paper py-24 md:py-32">
       <div className="shell">
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <div className="reveal mb-6 flex items-center gap-4">
-              <span className="h-1.5 w-1.5 bg-acid" />
-              <span className="eyebrow">Packages — monthly, rolling</span>
+              <span className="h-1.5 w-1.5 bg-gold" />
+              <span className="eyebrow">Pricing</span>
             </div>
-            <h2 className="reveal display text-[clamp(2.4rem,7vw,5.8rem)]">
-              Three plans.
+            <h2 className="reveal display text-[clamp(2.4rem,6.6vw,5.4rem)]">
+              Buy one video,
               <br />
-              <span className="text-acid">No lock-in.</span>
+              or <span className="text-gold-deep">buy them monthly.</span>
             </h2>
           </div>
-          <p className="reveal max-w-[320px] text-[15px] leading-[1.55] text-bone-dim">
-            Billed monthly, cancel with 30 days' notice. Unused films roll over once.
+          <p className="reveal max-w-[320px] text-[15px] leading-[1.55] text-ink-dim">
+            One-off videos are priced by floor area. Monthly plans work out cheaper per video.
           </p>
+        </div>
+
+        {/* ---------------- One-off: the price calculator ---------------- */}
+        <div className="reveal mb-8 grid grid-cols-1 border border-ink lg:grid-cols-12">
+          <div className="border-b border-ink p-8 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-10">
+            <div className="font-mono text-[11px] uppercase tracking-wider2 text-ink-dim">
+              One walkthrough video
+            </div>
+            <h3 className="display mt-5 text-[clamp(1.8rem,3.4vw,2.6rem)]">
+              How big is the property?
+            </h3>
+            <p className="mt-4 max-w-[420px] text-[14px] leading-[1.55] text-ink-dim">
+              Floor area is the only thing that sets the price. Pick a band to see the exact cost.
+            </p>
+
+            <label className="field-label mt-8" htmlFor="floor-area">
+              Floor area
+            </label>
+            <select
+              id="floor-area"
+              className="field"
+              value={tierIndex}
+              onChange={(e) => setTierIndex(Number(e.target.value))}
+            >
+              {ONE_OFF_TIERS.map((t, i) => (
+                <option key={t.label} value={i}>
+                  {t.label} — £{t.price}
+                </option>
+              ))}
+            </select>
+
+            {/* Every band, visible — no hidden pricing */}
+            <div className="mt-8 flex flex-wrap gap-1.5">
+              {ONE_OFF_TIERS.map((t, i) => (
+                <button
+                  key={t.label}
+                  onClick={() => setTierIndex(i)}
+                  aria-pressed={i === tierIndex}
+                  className={`border px-2.5 py-1.5 font-mono text-[10px] transition-colors duration-150 ${
+                    i === tierIndex
+                      ? 'border-ink bg-ink text-paper'
+                      : 'border-paper-line text-ink-dim hover:border-gold hover:text-gold-deep'
+                  }`}
+                >
+                  £{t.price}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between bg-gold p-8 lg:col-span-5 lg:p-10">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-wider2 text-ink/70">
+                {tier.label}
+              </div>
+              <div className="display mt-5 text-[clamp(3.4rem,8vw,5.6rem)] text-ink">£{tier.price}</div>
+              <p className="mt-4 max-w-[280px] text-[14px] leading-[1.5] text-ink/80">
+                One walkthrough video for a property of {tier.label}. Paid once, no subscription.
+              </p>
+            </div>
+
+            <div className="mt-9">
+              <a href="#booking" className="btn-ink w-full hover:scale-[1.02]" data-cursor="Order">
+                Order this video
+              </a>
+              {tier.price > cheapestPerVideo && (
+                <p className="mt-4 font-mono text-[10px] uppercase leading-[1.6] tracking-wider2 text-ink/70">
+                  {cheapestPlan.name} plan works out at {perVideo(cheapestPlan)} a video
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* ---------------- Monthly plans ---------------- */}
+        <div className="reveal mb-8 mt-20 flex items-center gap-4">
+          <span className="h-1.5 w-1.5 bg-gold" />
+          <span className="eyebrow">Monthly plans</span>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {PRICING.map((plan) => (
             <div
               key={plan.id}
-              className={`reveal group relative flex flex-col p-8 transition-transform duration-200 hover:-translate-y-1 md:p-9 ${
-                plan.featured
-                  ? 'bg-acid text-ink'
-                  : 'border border-ink-line bg-ink-soft text-bone hover:border-ink-mute'
+              className={`reveal relative flex flex-col p-8 transition-transform duration-200 hover:-translate-y-1 md:p-9 ${
+                plan.featured ? 'bg-ink text-paper' : 'border border-paper-line bg-paper text-ink'
               }`}
             >
               {plan.featured && (
-                <span className="absolute right-8 top-8 font-mono text-[10px] font-semibold uppercase tracking-wider2">
-                  Most booked
+                <span className="absolute right-8 top-8 font-mono text-[10px] font-semibold uppercase tracking-wider2 text-gold">
+                  Most popular
                 </span>
               )}
 
               <div
                 className={`font-mono text-[11px] uppercase tracking-wider2 ${
-                  plan.featured ? 'text-ink/70' : 'text-bone-dim'
+                  plan.featured ? 'text-paper/60' : 'text-ink-dim'
                 }`}
               >
                 {plan.name}
               </div>
 
               <div className="mt-7 flex items-baseline gap-1">
-                <span className="display text-[clamp(2.8rem,5.4vw,4.2rem)]">{plan.price}</span>
-                <span
-                  className={`font-mono text-[12px] ${plan.featured ? 'text-ink/60' : 'text-bone-dim'}`}
-                >
+                <span className="display text-[clamp(2.6rem,5vw,3.9rem)]">{plan.price}</span>
+                <span className={`font-mono text-[12px] ${plan.featured ? 'text-paper/50' : 'text-ink-dim'}`}>
                   {plan.period}
                 </span>
               </div>
 
-              <p
-                className={`mt-4 text-[15px] font-medium leading-[1.45] ${
-                  plan.featured ? 'text-ink/85' : 'text-bone'
-                }`}
-              >
-                {plan.volume}
+              {/* Derived, not claimed: price ÷ volume */}
+              <div className={`mt-3 font-mono text-[11px] uppercase tracking-wider2 ${plan.featured ? 'text-gold' : 'text-gold-deep'}`}>
+                {perVideo(plan)} a video
+              </div>
+
+              <p className={`mt-5 text-[15px] font-medium leading-[1.45] ${plan.featured ? 'text-paper/85' : 'text-ink'}`}>
+                {plan.volumeLabel}
               </p>
 
-              <div className={`my-8 h-px w-full ${plan.featured ? 'bg-ink/20' : 'bg-ink-line'}`} />
+              <div className={`my-8 h-px w-full ${plan.featured ? 'bg-paper/20' : 'bg-paper-line'}`} />
 
               <ul className="flex flex-1 flex-col gap-3.5">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-3">
-                    <span
-                      className={`mt-[7px] h-1 w-1 shrink-0 ${plan.featured ? 'bg-ink' : 'bg-acid'}`}
-                    />
-                    <span
-                      className={`text-[14px] leading-[1.5] ${
-                        plan.featured ? 'text-ink/80' : 'text-bone-dim'
-                      }`}
-                    >
+                    <span className="mt-[7px] h-1 w-1 shrink-0 bg-gold" />
+                    <span className={`text-[14px] leading-[1.5] ${plan.featured ? 'text-paper/75' : 'text-ink-dim'}`}>
                       {f}
                     </span>
                   </li>
@@ -87,20 +171,15 @@ export default function Pricing() {
               <a
                 href="#booking"
                 className={`mt-10 inline-flex items-center justify-center px-8 py-4 font-mono text-[12px] font-semibold uppercase tracking-wider2 transition-transform duration-200 hover:scale-[1.02] ${
-                  plan.featured
-                    ? 'bg-ink text-acid'
-                    : 'border border-ink-mute text-bone hover:border-acid hover:text-acid'
+                  plan.featured ? 'bg-gold text-ink' : 'border border-ink text-ink hover:bg-ink hover:text-paper'
                 }`}
+                data-cursor="Start"
               >
                 {plan.cta}
               </a>
             </div>
           ))}
         </div>
-
-        <p className="reveal mt-10 font-mono text-[11px] uppercase tracking-wider2 text-bone-dim">
-          All tiers: 4K master + portal file · 2 revisions · travel included within 40 miles of London
-        </p>
       </div>
     </section>
   )

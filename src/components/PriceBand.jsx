@@ -1,23 +1,22 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { FIGURES } from '../data/content'
+import { PRICE_BAND } from '../data/content'
 import { ASSETS } from '../data/assets'
 
 gsap.registerPlugin(ScrollTrigger)
 
+/**
+ * The band that used to hold invented performance stats. Every number here is
+ * a client-supplied price or arithmetic on one — see the note in content.js.
+ */
 function Figure({ item }) {
   const numberRef = useRef(null)
 
   useEffect(() => {
     const el = numberRef.current
     if (!el) return
-
-    const decimals = item.decimals ?? 0
-    const format = (v) =>
-      decimals > 0
-        ? v.toFixed(decimals)
-        : Math.round(v).toLocaleString('en-GB')
+    const format = (v) => Math.round(v).toLocaleString('en-GB')
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       el.textContent = format(item.value)
@@ -29,7 +28,7 @@ function Figure({ item }) {
 
     const tween = gsap.to(counter, {
       v: item.value,
-      duration: 1.15,
+      duration: 1.05,
       ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 88%', once: true },
       onUpdate: () => {
@@ -44,21 +43,18 @@ function Figure({ item }) {
   }, [item])
 
   return (
-    <div className="reveal group relative border-t border-ink-line pt-7">
-      <div className="display flex items-baseline text-[clamp(3rem,7.4vw,6.6rem)]">
-        {item.prefix && <span className="text-acid">{item.prefix}</span>}
+    <a href={item.href} className="reveal group block border-t border-paper-line pt-7" data-cursor="See">
+      <div className="display flex items-baseline text-[clamp(2.8rem,6.6vw,5.6rem)] text-ink transition-colors duration-200 group-hover:text-gold-deep">
+        {item.prefix && <span>{item.prefix}</span>}
         <span ref={numberRef}>0</span>
-        {/* Tight symbols hug the number; word units get their own scale. */}
-        {item.suffix && <span className="text-acid">{item.suffix}</span>}
-        {item.unit && <span className="ml-3 text-[0.3em] text-acid">{item.unit}</span>}
       </div>
-      <div className="mt-5 font-mono text-[11px] uppercase tracking-wider2 text-bone">{item.label}</div>
-      <p className="mt-2 max-w-[300px] text-[14px] leading-[1.5] text-bone-dim">{item.note}</p>
-    </div>
+      <div className="mt-5 font-mono text-[11px] uppercase tracking-wider2 text-ink">{item.label}</div>
+      <p className="mt-2 max-w-[310px] text-[14px] leading-[1.55] text-ink-dim">{item.note}</p>
+    </a>
   )
 }
 
-export default function Figures() {
+export default function PriceBand() {
   const root = useRef(null)
 
   useEffect(() => {
@@ -77,23 +73,27 @@ export default function Figures() {
   }, [])
 
   return (
-    <section id="figures" ref={root} className="relative overflow-hidden border-t border-ink-line bg-ink py-24 md:py-32">
-      {/* Rooftop motion-trail plate as a divider texture */}
+    <section
+      id="figures"
+      ref={root}
+      className="relative overflow-hidden border-b border-paper-line bg-paper py-24 md:py-28"
+    >
+      {/* Architectural line plate, very faint — a texture, not an image */}
       <img
-        src={ASSETS.textures.trail}
+        src={ASSETS.textures.lines}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[190px] w-full object-cover opacity-30 mix-blend-screen"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.05] invert"
       />
 
       <div className="shell relative">
-        <div className="reveal mb-16 flex items-center gap-4">
-          <span className="h-1.5 w-1.5 bg-acid" />
-          <span className="eyebrow">By the numbers — trailing 12 months</span>
+        <div className="reveal mb-14 flex items-center gap-4">
+          <span className="h-1.5 w-1.5 bg-gold" />
+          <span className="eyebrow">{PRICE_BAND.eyebrow}</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-3">
-          {FIGURES.map((item) => (
+        <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
+          {PRICE_BAND.items.map((item) => (
             <Figure key={item.label} item={item} />
           ))}
         </div>

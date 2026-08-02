@@ -82,45 +82,44 @@ export const REEL_TIMESTAMPS = [
 
 export const REEL_DURATION = 20.134
 
-/** Portfolio pieces — still + clip pairs, one per category. */
+/**
+ * Example pieces — one per property type.
+ *
+ * These are demonstrations, not client work, and are labelled as such. `still`
+ * stands in for the kind of photo a client sends; `clip` is the animation
+ * produced from it. No project names, locations, clients or delivery claims
+ * appear here — none were supplied by the business.
+ */
 export const PORTFOLIO = [
   {
     id: 'luxury',
     category: 'Luxury',
-    title: 'Cliff House',
-    location: 'Salcombe, Devon',
-    meta: '4K · 90 sec · Drone + ground',
-    spec: 'Delivered in 4 days',
+    title: 'Luxury estate',
+    caption: 'Exterior still, animated into an approach.',
     still: ASSETS.stills.luxury,
     clip: ASSETS.clips.luxury,
   },
   {
     id: 'family',
     category: 'Residential',
-    title: 'Ashgrove Terrace',
-    location: 'Bristol',
-    meta: '4K · 45 sec · Ground',
-    spec: 'Delivered in 3 days',
+    title: 'Family residential',
+    caption: 'Standard listing photo, animated into a walk-up.',
     still: ASSETS.stills.family,
     clip: ASSETS.clips.family,
   },
   {
     id: 'commercial',
     category: 'Commercial',
-    title: 'Fenwick Exchange',
-    location: 'Manchester',
-    meta: '4K · 120 sec · Drone + ground',
-    spec: 'Delivered in 5 days',
+    title: 'Commercial & office',
+    caption: 'Elevation still, animated into a rising reveal.',
     still: ASSETS.stills.commercial,
     clip: ASSETS.clips.commercial,
   },
   {
     id: 'hospitality',
     category: 'Hospitality',
-    title: 'The Lantern House',
-    location: 'Lisbon',
-    meta: '4K · 60 sec · Twilight',
-    spec: 'Delivered in 48 hours',
+    title: 'Hospitality & short-let',
+    caption: 'Amenity still, animated into a lateral glide.',
     still: ASSETS.stills.hospitality,
     clip: ASSETS.clips.hospitality,
   },

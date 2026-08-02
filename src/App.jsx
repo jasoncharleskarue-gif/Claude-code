@@ -6,7 +6,7 @@ import { useSmoothScroll } from './hooks/useSmoothScroll'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Figures from './components/Figures'
+import PriceBand from './components/PriceBand'
 import Services from './components/Services'
 import Showreel from './components/Showreel'
 import Portfolio from './components/Portfolio'
@@ -22,15 +22,15 @@ gsap.registerPlugin(ScrollTrigger)
 function Loader({ done }) {
   return (
     <div
-      className={`fixed inset-0 z-[200] flex items-center justify-center bg-ink transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[200] flex items-center justify-center bg-paper transition-opacity duration-500 ${
         done ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       aria-hidden={done}
     >
       <div className="flex flex-col items-center gap-6">
         <img src={ASSETS.logoMark} alt="" className="h-10 w-10 animate-pulse object-contain" />
-        <span className="font-mono text-[10px] uppercase tracking-wider2 text-bone-dim">
-          Loading reel
+        <span className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">
+          Loading
         </span>
       </div>
     </div>
@@ -71,7 +71,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Figures />
+        <PriceBand />
         <Services />
         <Showreel />
         <Portfolio />

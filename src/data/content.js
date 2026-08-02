@@ -1,217 +1,229 @@
-// All site copy in one place. Production-studio voice: short, declarative,
-// every block carries one concrete number. No "elevate", no "stunning".
+// All site copy in one place.
+//
+// HARD RULE FOR THIS FILE: every number here was supplied by the client —
+// the three monthly plan prices and volumes, and the one-off m² price bands.
+// The only other figures are arithmetic on those (e.g. £1,850 / 25 = £74).
+// Do not add performance statistics, turnaround times, resolutions, revision
+// counts, delivery formats, headcount, or founding dates unless the business
+// confirms them. The previous version of this site invented all of those.
+//
+// PROPERTYANIMATIONS does not shoot anything. Clients upload the photos they
+// already have; we produce an animated walkthrough video from those images.
 
 export const NAV = [
-  { label: 'Work', href: '#portfolio' },
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
+  { label: 'Examples', href: '#portfolio' },
+  { label: 'Property types', href: '#services' },
+  { label: 'How it works', href: '#process' },
   { label: 'Pricing', href: '#pricing' },
 ]
 
 export const HERO = {
-  eyebrow: 'Property motion studio — London / nationwide',
-  line1: 'Property,',
-  line2: 'shot like',
-  line3: 'film.',
-  sub: 'We produce animated video content for property listings. One crew, one visit, a 4K master back in under five days.',
-  ctaPrimary: 'Book a shoot',
-  ctaSecondary: 'Watch the reel',
+  eyebrow: 'Property animation studio',
+  line1: 'Your photos.',
+  line2: 'One moving',
+  line3: 'walkthrough.',
+  sub: 'You already have the listing photos. Send them to us and we turn them into an animated walkthrough video of the property. No shoot, no crew, no site visit.',
+  ctaPrimary: 'Get your video — from £160',
+  ctaSecondary: 'See the examples',
   ticker: [
-    '4K PRORES + H.264 DELIVERY',
-    '2 REVISIONS INCLUDED',
-    'DRONE + GROUND, ONE CREW',
-    '48HR RUSH AVAILABLE',
-    'CAA-LICENSED PILOTS',
+    'YOU UPLOAD THE PHOTOS',
+    'WE ANIMATE THEM',
+    'ONE-OFF FROM £160',
+    'MONTHLY FROM £370',
+    'NO SHOOT REQUIRED',
   ],
 }
 
-export const FIGURES = [
-  {
-    value: 1842,
-    suffix: '',
-    label: 'Films delivered',
-    note: 'Across 610 agencies and developers since 2019.',
-  },
-  {
-    value: 4.6,
-    unit: 'days',
-    decimals: 1,
-    label: 'Average turnaround',
-    note: 'Shoot to graded master. 96% delivered on or before date.',
-  },
-  {
-    value: 312,
-    prefix: '+',
-    suffix: '%',
-    label: 'Average view lift',
-    note: 'Portal views in the first 14 days vs. stills-only listings.',
-  },
-]
+// Replaces the old "figures" band. Every value is a client-supplied price or
+// a direct calculation from one — nothing here is a performance claim.
+export const PRICE_BAND = {
+  eyebrow: 'What it costs',
+  items: [
+    {
+      prefix: '£',
+      value: 160,
+      label: 'One video',
+      note: 'A single walkthrough for a property up to 100 m². Larger properties are priced by floor area.',
+      href: '#pricing',
+    },
+    {
+      prefix: '£',
+      value: 74,
+      label: 'Per video, at volume',
+      note: 'On the Full plan — £1,850 a month for 25 videos. Less than half the one-off price.',
+      href: '#pricing',
+    },
+    {
+      prefix: '',
+      value: 0,
+      label: 'Shoots to arrange',
+      note: 'We work from the photos you send. Nobody visits the property.',
+      href: '#process',
+    },
+  ],
+}
 
 export const SERVICES = [
   {
     id: 'luxury',
     index: '01',
     title: 'Luxury estate',
-    spec: '4K · 90 SEC',
-    body: 'Golden-hour exteriors, gimbal interiors, one aerial establishing pass. Graded on a film LUT, not a filter.',
-    detail: 'Half-day shoot. 90-second hero cut plus a 30-second portal edit.',
+    body: 'Exterior and interior stills become one continuous move through the property.',
+    detail: 'Send the full set — the more angles you have, the more the animation can cover.',
   },
   {
     id: 'family',
     index: '02',
     title: 'Family residential',
-    spec: '4K · 45 SEC',
-    body: 'Walk-up approach, room-to-room continuity, natural light only. Built for scrolling, cut for portals.',
-    detail: '2-hour shoot window. 45-second edit, 9:16 vertical included free.',
+    body: 'Standard listing photography, animated into a walkthrough built for portals and social.',
+    detail: 'Works from the same photos already on your listing.',
   },
   {
     id: 'commercial',
     index: '03',
     title: 'Commercial & office',
-    spec: '4K · 120 SEC',
-    body: 'Drone scale pass, plaza-level context, interior fit-out coverage. Floor plans matched to footage on request.',
-    detail: 'Full-day shoot. 2-minute investor cut plus 6 stills, licensed in perpetuity.',
+    body: 'Elevations, floors and common areas animated into a single moving sequence.',
+    detail: 'Priced on floor area, so larger schemes are quoted up front, not after.',
   },
   {
     id: 'hospitality',
     index: '04',
     title: 'Hospitality & short-let',
-    spec: '4K · 60 SEC',
-    body: 'Blue-hour exteriors, practical-lit interiors, amenity detail. Shot to work muted on a booking page.',
-    detail: 'Evening shoot. 60-second edit plus 4 loopable 6-second cutdowns.',
+    body: 'Rooms and amenity spaces animated into a loop that works muted on a booking page.',
+    detail: 'Same process — you send the photos, we return the video.',
   },
 ]
 
-// Showreel cut cards. `start` is the second-mark in the concatenated master
-// where each category clip begins — driven off the video's own timeupdate.
+// Showreel cut cards. Figures are the client's own prices.
 export const REEL_CUTS = [
   {
     cut: '01',
     label: 'Luxury estate',
-    figure: '4K delivery',
-    line: 'Shot, graded, and cut in under 5 days.',
+    figure: 'From £160',
+    line: 'One walkthrough, priced by floor area.',
   },
   {
     cut: '02',
     label: 'Family residential',
-    figure: '2 revisions',
-    line: 'Included with every package.',
+    figure: '3 a month',
+    line: 'Starter plan — £370 a month.',
   },
   {
     cut: '03',
     label: 'Commercial',
-    figure: 'Drone + ground',
-    line: 'Full coverage, one crew, one visit.',
+    figure: '10 a month',
+    line: 'Growth plan — £900 a month.',
   },
   {
     cut: '04',
     label: 'Hospitality',
-    figure: '48hr turnaround',
-    line: 'Rush delivery available.',
+    figure: '25 + a website',
+    line: 'Full plan — £1,850 a month.',
   },
 ]
 
+// NOTE: no turnaround time is stated anywhere in this flow, because none was
+// supplied. If the business confirms one, add it to step 03 — it is the single
+// most useful thing to put in front of a buyer here.
 export const PROCESS = [
   {
     step: '01',
-    title: 'Brief',
-    body: 'Send the address and a date. We confirm the crew and shot list within 4 working hours.',
+    title: 'Send the photos',
+    body: 'Upload the listing images you already have. The more of the property they cover, the more the animation can show.',
   },
   {
     step: '02',
-    title: 'Shoot',
-    body: 'One crew, one visit. Two to eight hours on site depending on tier. No second callout.',
+    title: 'Tell us the floor area',
+    body: 'Floor area sets the price, and nothing else changes it. You know the cost before you commit.',
   },
   {
     step: '03',
-    title: 'Cut',
-    body: 'Edit, sound, and colour in 72 hours. You get one review link and two rounds of notes.',
+    title: 'We animate them',
+    body: 'Your stills are built into one continuous walkthrough of the property.',
   },
   {
     step: '04',
-    title: 'Deliver',
-    body: '4K ProRes master, H.264 portal file, and a 9:16 vertical. Yours in perpetuity, no usage fees.',
+    title: 'You get the video',
+    body: 'Ready to put on the listing, your site, or social.',
   },
 ]
 
+// One-off walkthrough pricing — exactly as supplied, by floor area.
+export const ONE_OFF_TIERS = [
+  { min: 0, max: 100, label: '0–100 m²', price: 160 },
+  { min: 101, max: 200, label: '101–200 m²', price: 200 },
+  { min: 201, max: 300, label: '201–300 m²', price: 240 },
+  { min: 301, max: 400, label: '301–400 m²', price: 280 },
+  { min: 401, max: 500, label: '401–500 m²', price: 320 },
+  { min: 501, max: 600, label: '501–600 m²', price: 360 },
+  { min: 601, max: 700, label: '601–700 m²', price: 400 },
+  { min: 701, max: 800, label: '701–800 m²', price: 440 },
+  { min: 801, max: 900, label: '801–900 m²', price: 480 },
+  { min: 901, max: 1000, label: '901–1,000 m²', price: 520 },
+  { min: 1001, max: 1100, label: '1,001–1,100 m²', price: 560 },
+  { min: 1101, max: 1200, label: '1,101–1,200 m²', price: 600 },
+  { min: 1201, max: 1300, label: '1,201–1,300 m²', price: 640 },
+  { min: 1301, max: 1400, label: '1,301–1,400 m²', price: 680 },
+  { min: 1401, max: 1500, label: '1,401–1,500 m²', price: 720 },
+]
+
+// Monthly plans. `perVideo` is price ÷ volume — arithmetic, not a claim.
 export const PRICING = [
   {
     id: 'starter',
     name: 'Starter',
     price: '£370',
+    priceValue: 370,
     period: '/month',
-    volume: '3 cinematic listing videos a month',
+    volume: 3,
+    volumeLabel: '3 walkthrough videos a month',
     featured: false,
-    features: [
-      '3 listing films per month',
-      '4K master + H.264 portal file',
-      '2 revision rounds per film',
-      '5-day standard turnaround',
-      'Ground coverage, gimbal and slider',
-      'Licensed music, cleared for portals',
-    ],
-    cta: 'Start with Starter',
+    features: ['3 videos a month', 'You send the photos, we animate them'],
+    cta: 'Choose Starter',
   },
   {
     id: 'growth',
     name: 'Growth',
     price: '£900',
+    priceValue: 900,
     period: '/month',
-    volume: '10 cinematic listing videos a month',
+    volume: 10,
+    volumeLabel: '10 walkthrough videos a month',
     featured: true,
-    features: [
-      '10 listing films per month',
-      'Everything in Starter',
-      'Drone coverage on every shoot',
-      '9:16 vertical cutdown per film',
-      '3-day priority turnaround',
-      'Named producer on your account',
-    ],
-    cta: 'Take Growth',
+    features: ['10 videos a month', 'You send the photos, we animate them'],
+    cta: 'Choose Growth',
   },
   {
     id: 'full',
     name: 'Full',
     price: '£1,850',
+    priceValue: 1850,
     period: '/month',
-    volume: '25 cinematic listing videos a month + 1 property website',
+    volume: 25,
+    volumeLabel: '25 walkthrough videos a month, plus a property website',
     featured: false,
     features: [
-      '25 listing films per month',
-      'Everything in Growth',
-      '1 professional single-property website',
-      '48-hour rush delivery included',
-      'Twilight and blue-hour shoots',
-      'Quarterly performance report on view lift',
+      '25 videos a month',
+      'One professional website for your property',
+      'You send the photos, we animate them',
     ],
-    cta: 'Go Full',
+    cta: 'Choose Full',
   },
 ]
 
 export const FOOTER = {
   blurb:
-    'PROPERTYANIMATIONS is a property motion studio. We shoot, cut, grade, and deliver — nothing else.',
-  email: 'book@propertyanimations.studio',
-  phone: '+44 20 7946 0812',
-  address: 'Unit 4, Bermondsey Works, London SE16',
+    'PROPERTYANIMATIONS turns property photos into animated walkthrough videos. You send the images; we send back the video.',
+  // No contact details are listed anywhere on this site: none were supplied.
+  // Add a real address/email/phone here and render them in Footer.jsx.
   columns: [
     {
-      title: 'Studio',
+      title: 'Site',
       links: [
-        { label: 'Work', href: '#portfolio' },
-        { label: 'Services', href: '#services' },
-        { label: 'Process', href: '#process' },
+        { label: 'Examples', href: '#portfolio' },
+        { label: 'Property types', href: '#services' },
+        { label: 'How it works', href: '#process' },
         { label: 'Pricing', href: '#pricing' },
-      ],
-    },
-    {
-      title: 'Coverage',
-      links: [
-        { label: 'Luxury estate', href: '#services' },
-        { label: 'Family residential', href: '#services' },
-        { label: 'Commercial', href: '#services' },
-        { label: 'Hospitality', href: '#services' },
       ],
     },
   ],

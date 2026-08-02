@@ -4,18 +4,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Off-black base, one bright accent. Nothing else competes.
+        // White base, one gold accent. Nothing else competes.
+        paper: {
+          DEFAULT: '#FFFFFF',
+          soft: '#F7F5F1',
+          line: '#E6E1D7',
+          mute: '#CFC8B8',
+        },
         ink: {
-          DEFAULT: '#0A0A0B',
-          soft: '#101012',
-          line: '#1C1C1F',
-          mute: '#2A2A2E',
+          DEFAULT: '#12110F',
+          dim: '#63605A',
         },
-        bone: {
-          DEFAULT: '#F2F0EC',
-          dim: '#8B8B90',
+        // `gold` fills (always with ink on top). `gold-deep` is the only gold
+        // used for text on white — it clears 4.5:1 contrast, the bright one doesn't.
+        gold: {
+          DEFAULT: '#C8A02C',
+          deep: '#8A6B14',
+          soft: '#F3EAD0',
         },
-        acid: '#CCFF02',
       },
       fontFamily: {
         display: ['Archivo', 'Helvetica Neue', 'Arial', 'sans-serif'],

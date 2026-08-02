@@ -8,7 +8,6 @@ function Card({ item }) {
   const videoRef = useRef(null)
   const [hovered, setHovered] = useState(false)
 
-  // 3D tilt tracked off the pointer's position within the card.
   const onPointerMove = (e) => {
     const el = cardRef.current
     if (!el) return
@@ -48,26 +47,27 @@ function Card({ item }) {
       exit={{ opacity: 0, y: -14 }}
       transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
       className="group"
-      data-cursor="View"
+      data-cursor="Hover"
     >
       <div
         ref={cardRef}
         onPointerMove={onPointerMove}
         onPointerEnter={onEnter}
         onPointerLeave={onLeave}
-        className="relative aspect-[16/10] w-full overflow-hidden bg-ink-soft transition-transform duration-200 ease-out will-change-transform"
+        className="relative aspect-[16/10] w-full overflow-hidden border border-paper-line bg-paper-soft transition-transform duration-200 ease-out will-change-transform"
         style={{ transform: 'perspective(1100px)' }}
       >
+        {/* The still is the photo a client sends. */}
         <img
           src={item.still}
-          alt={`${item.title}, ${item.location}`}
+          alt={`${item.title} — source photograph`}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
             hovered ? 'opacity-0' : 'opacity-100'
           }`}
           loading="lazy"
         />
 
-        {/* The category clip itself plays on hover — muted, looping, no controls */}
+        {/* The clip is the animation made from it. */}
         <video
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
@@ -82,31 +82,28 @@ function Card({ item }) {
           aria-hidden="true"
         />
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-
         <div className="pointer-events-none absolute left-4 top-4">
-          <span className="bg-ink/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider2 text-acid backdrop-blur-sm">
+          <span className="bg-paper/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider2 text-ink backdrop-blur-sm">
             {item.category}
           </span>
         </div>
 
-        <div className="pointer-events-none absolute bottom-4 right-4 translate-y-2 opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-          <span className="bg-acid px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider2 text-ink">
-            {item.spec}
+        <div className="pointer-events-none absolute bottom-4 right-4">
+          <span
+            className={`px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider2 transition-colors duration-200 ${
+              hovered ? 'bg-gold text-ink' : 'bg-paper/90 text-ink-dim backdrop-blur-sm'
+            }`}
+          >
+            {hovered ? 'Animation' : 'Photo — hover to animate'}
           </span>
         </div>
       </div>
 
-      <div className="mt-5 flex items-start justify-between gap-6 border-t border-ink-line pt-4">
-        <div>
-          <h3 className="display text-[clamp(1.3rem,2.1vw,1.85rem)] transition-colors duration-200 group-hover:text-acid">
-            {item.title}
-          </h3>
-          <div className="mt-2 text-[13px] text-bone-dim">{item.location}</div>
-        </div>
-        <div className="pt-1 text-right font-mono text-[10px] uppercase tracking-wider2 text-bone-dim">
-          {item.meta}
-        </div>
+      <div className="mt-5 border-t border-paper-line pt-4">
+        <h3 className="display text-[clamp(1.3rem,2.1vw,1.8rem)] transition-colors duration-200 group-hover:text-gold-deep">
+          {item.title}
+        </h3>
+        <p className="mt-2 text-[13px] leading-[1.5] text-ink-dim">{item.caption}</p>
       </div>
     </motion.article>
   )
@@ -119,18 +116,18 @@ export default function Portfolio() {
   const shown = filter === 'All' ? PORTFOLIO : PORTFOLIO.filter((p) => p.category === filter)
 
   return (
-    <section id="portfolio" ref={scope} className="border-t border-ink-line bg-ink py-24 md:py-32">
+    <section id="portfolio" ref={scope} className="border-t border-paper-line bg-paper py-24 md:py-32">
       <div className="shell">
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <div className="reveal mb-6 flex items-center gap-4">
-              <span className="h-1.5 w-1.5 bg-acid" />
-              <span className="eyebrow">Selected work</span>
+              <span className="h-1.5 w-1.5 bg-gold" />
+              <span className="eyebrow">Examples</span>
             </div>
-            <h2 className="reveal display text-[clamp(2.4rem,7vw,5.8rem)]">
-              Recent
+            <h2 className="reveal display text-[clamp(2.4rem,6.6vw,5.4rem)]">
+              A photo in.
               <br />
-              <span className="text-acid">deliveries</span>
+              <span className="text-gold-deep">A walkthrough out.</span>
             </h2>
           </div>
 
@@ -141,8 +138,8 @@ export default function Portfolio() {
                 onClick={() => setFilter(f)}
                 className={`border px-5 py-2.5 font-mono text-[10px] uppercase tracking-wider2 transition-colors duration-200 ${
                   filter === f
-                    ? 'border-acid bg-acid text-ink'
-                    : 'border-ink-mute text-bone-dim hover:border-bone hover:text-bone'
+                    ? 'border-ink bg-ink text-paper'
+                    : 'border-paper-line text-ink-dim hover:border-gold hover:text-gold-deep'
                 }`}
                 aria-pressed={filter === f}
               >
@@ -160,9 +157,9 @@ export default function Portfolio() {
           </AnimatePresence>
         </motion.div>
 
-        <p className="reveal mt-14 max-w-[560px] text-[14px] leading-[1.6] text-bone-dim">
-          Hover any card to play the delivered cut. Every film above was shot, graded, and mastered in
-          4K by our own crew — no outsourced edits, no licensed stock.
+        <p className="reveal mt-14 max-w-[560px] text-[14px] leading-[1.6] text-ink-dim">
+          These are demonstration pieces, not client work. Each one starts from a single still — the
+          kind of photo already on a listing — and ends as the animation you see on hover.
         </p>
       </div>
     </section>

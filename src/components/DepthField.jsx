@@ -42,13 +42,12 @@ export default function DepthField({ className = '', density = 900, opacity = 0.
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
 
     const material = new THREE.PointsMaterial({
-      color: 0xf2f0ec,
-      size: 0.12,
+      color: 0x12110f,
+      size: 0.1,
       transparent: true,
       opacity,
       sizeAttenuation: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
     })
 
     const points = new THREE.Points(geometry, material)
@@ -65,13 +64,12 @@ export default function DepthField({ className = '', density = 900, opacity = 0.
     }
     accentGeo.setAttribute('position', new THREE.BufferAttribute(accentPos, 3))
     const accentMat = new THREE.PointsMaterial({
-      color: 0xccff02,
+      color: 0xc8a02c,
       size: 0.22,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.9,
       sizeAttenuation: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
     })
     const accentPoints = new THREE.Points(accentGeo, accentMat)
     scene.add(accentPoints)

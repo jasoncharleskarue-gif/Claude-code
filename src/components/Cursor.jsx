@@ -37,15 +37,15 @@ export default function Cursor() {
       if (target) {
         const text = target.getAttribute('data-cursor')
         label.current.textContent = text
-        gsap.to(ring.current, { scale: 3.1, borderColor: '#CCFF02', duration: 0.28, ease: 'back.out(2)' })
+        gsap.to(ring.current, { scale: 3.1, borderColor: '#C8A02C', duration: 0.28, ease: 'back.out(2)' })
         gsap.to(label.current, { opacity: 1, duration: 0.18 })
         gsap.to(dot.current, { scale: 0, duration: 0.2 })
       } else if (isInteractive) {
-        gsap.to(ring.current, { scale: 1.9, borderColor: '#CCFF02', duration: 0.24, ease: 'back.out(2)' })
+        gsap.to(ring.current, { scale: 1.9, borderColor: '#C8A02C', duration: 0.24, ease: 'back.out(2)' })
         gsap.to(label.current, { opacity: 0, duration: 0.12 })
         gsap.to(dot.current, { scale: 0.4, duration: 0.2 })
       } else {
-        gsap.to(ring.current, { scale: 1, borderColor: '#2A2A2E', duration: 0.24, ease: 'power3.out' })
+        gsap.to(ring.current, { scale: 1, borderColor: '#CFC8B8', duration: 0.24, ease: 'power3.out' })
         gsap.to(label.current, { opacity: 0, duration: 0.12 })
         gsap.to(dot.current, { scale: 1, duration: 0.2 })
       }
@@ -80,17 +80,17 @@ export default function Cursor() {
     <>
       <div
         ref={dot}
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-acid mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-deep"
         style={{ transform: 'translate(-50%, -50%)' }}
       />
       <div
         ref={ring}
-        className="pointer-events-none fixed left-0 top-0 z-[100] flex h-10 w-10 items-center justify-center rounded-full border border-ink-mute"
+        className="pointer-events-none fixed left-0 top-0 z-[100] flex h-10 w-10 items-center justify-center rounded-full border border-paper-mute"
         style={{ transform: 'translate(-50%, -50%)', marginLeft: -20, marginTop: -20 }}
       >
         <span
           ref={label}
-          className="whitespace-nowrap font-mono text-[3.4px] font-semibold uppercase tracking-[0.18em] text-acid opacity-0"
+          className="whitespace-nowrap font-mono text-[3.4px] font-semibold uppercase tracking-[0.18em] text-gold-deep opacity-0"
         />
       </div>
     </>

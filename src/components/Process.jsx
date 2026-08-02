@@ -1,48 +1,49 @@
 import { useReveal } from '../hooks/useReveal'
 import { PROCESS } from '../data/content'
-import { ASSETS } from '../data/assets'
 
 export default function Process() {
   const scope = useReveal({ stagger: 0.07 })
 
   return (
-    <section id="process" ref={scope} className="relative overflow-hidden border-t border-ink-line bg-ink py-24 md:py-32">
-      <img
-        src={ASSETS.textures.lines}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.09]"
-      />
-
-      <div className="shell relative">
+    <section id="process" ref={scope} className="border-t border-paper-line bg-paper-soft py-24 md:py-32">
+      <div className="shell">
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <div className="reveal mb-6 flex items-center gap-4">
-              <span className="h-1.5 w-1.5 bg-acid" />
+              <span className="h-1.5 w-1.5 bg-gold" />
               <span className="eyebrow">How it works</span>
             </div>
-            <h2 className="reveal display text-[clamp(2.4rem,7vw,5.8rem)]">
-              Brief to master
+            <h2 className="reveal display text-[clamp(2.4rem,6.6vw,5.4rem)]">
+              Four steps.
               <br />
-              in <span className="text-acid">five days</span>.
+              <span className="text-gold-deep">No shoot.</span>
             </h2>
           </div>
-          <p className="reveal max-w-[320px] text-[15px] leading-[1.55] text-bone-dim">
-            Four steps. No production meetings, no mood boards, no revision spirals.
+          <p className="reveal max-w-[320px] text-[15px] leading-[1.55] text-ink-dim">
+            Nobody visits the property. The photos you already have are the whole input.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-px bg-ink-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px bg-paper-line sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS.map((step) => (
-            <div key={step.step} className="reveal group relative bg-ink p-8 transition-colors duration-200 hover:bg-ink-soft">
+            <div
+              key={step.step}
+              className="reveal group relative bg-paper-soft p-8 transition-colors duration-200 hover:bg-paper"
+            >
               <div className="mb-10 flex items-start justify-between">
-                <span className="font-mono text-[12px] font-semibold text-acid">{step.step}</span>
-                <span className="h-1.5 w-1.5 bg-ink-mute transition-colors duration-200 group-hover:bg-acid" />
+                <span className="font-mono text-[12px] font-semibold text-gold-deep">{step.step}</span>
+                <span className="h-1.5 w-1.5 bg-paper-mute transition-colors duration-200 group-hover:bg-gold" />
               </div>
-              <h3 className="display text-[clamp(1.6rem,2.6vw,2.2rem)]">{step.title}</h3>
-              <p className="mt-4 text-[14px] leading-[1.55] text-bone-dim">{step.body}</p>
+              <h3 className="display text-[clamp(1.5rem,2.5vw,2rem)]">{step.title}</h3>
+              <p className="mt-4 text-[14px] leading-[1.55] text-ink-dim">{step.body}</p>
             </div>
           ))}
+        </div>
+
+        <div className="reveal mt-12">
+          <a href="#pricing" className="btn-gold hover:scale-[1.03]" data-cursor="Price it">
+            Get a price — from £160
+          </a>
         </div>
       </div>
     </section>

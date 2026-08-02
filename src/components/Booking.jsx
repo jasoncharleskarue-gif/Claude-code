@@ -1,17 +1,6 @@
 import { useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
-import { PRICING } from '../data/content'
-import { ASSETS } from '../data/assets'
-
-const EMPTY = {
-  name: '',
-  email: '',
-  property: '',
-  propertyType: 'Luxury estate',
-  package: 'growth',
-  shootDate: '',
-  message: '',
-}
+import { PRICING, ONE_OFF_TIERS } from '../data/content'
 
 const PROPERTY_TYPES = [
   'Luxury estate',
@@ -20,12 +9,25 @@ const PROPERTY_TYPES = [
   'Hospitality / short-let',
 ]
 
+const EMPTY = {
+  name: '',
+  email: '',
+  property: '',
+  propertyType: PROPERTY_TYPES[0],
+  floorArea: ONE_OFF_TIERS[0].label,
+  package: 'one-off',
+  photoLink: '',
+  message: '',
+}
+
 export default function Booking() {
   const scope = useReveal({ stagger: 0.05 })
   const [form, setForm] = useState(EMPTY)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
+
+  const selectedTier = ONE_OFF_TIERS.find((t) => t.label === form.floorArea)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -52,6 +54,10 @@ export default function Booking() {
     //        })
     //        if (!res.ok) throw new Error('Submit failed')
     //
+    // Photos: this form collects a LINK to the images rather than uploading
+    // them, because there is no storage behind it. If you want real uploads,
+    // wire an <input type="file"> to S3/R2/Uploadthing and post the keys here.
+    //
     // Whichever you pick, keep the setStatus('sent') / setStatus('error')
     // calls so the UI states below still work.
     // ---------------------------------------------------------------------
@@ -67,44 +73,36 @@ export default function Booking() {
   }
 
   return (
-    <section id="booking" ref={scope} className="relative overflow-hidden border-t border-ink-line bg-ink py-24 md:py-32">
-      <img
-        src={ASSETS.textures.flare}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 h-[520px] w-[70%] object-cover opacity-30 mix-blend-screen"
-      />
-
-      <div className="shell relative grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+    <section id="booking" ref={scope} className="border-t border-paper-line bg-paper py-24 md:py-32">
+      <div className="shell grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="reveal mb-6 flex items-center gap-4">
-            <span className="h-1.5 w-1.5 bg-acid" />
-            <span className="eyebrow">Booking & enquiries</span>
+            <span className="h-1.5 w-1.5 bg-gold" />
+            <span className="eyebrow">Order a video</span>
           </div>
 
-          <h2 className="reveal display text-[clamp(2.4rem,6vw,4.8rem)]">
-            Send the
+          <h2 className="reveal display text-[clamp(2.2rem,5.4vw,4.4rem)]">
+            Send the photos.
             <br />
-            address.
-            <br />
-            <span className="text-acid">We'll do the rest.</span>
+            <span className="text-gold-deep">Get the video.</span>
           </h2>
 
-          <p className="reveal mt-8 max-w-[380px] text-[15px] leading-[1.6] text-bone-dim">
-            We reply within 4 working hours with a crew slot and a fixed quote. No discovery call
-            unless you want one.
+          <p className="reveal mt-8 max-w-[380px] text-[15px] leading-[1.6] text-ink-dim">
+            Tell us the property size and where the photos are. That's everything we need to start.
           </p>
 
-          <dl className="reveal mt-12 flex flex-col gap-5 border-t border-ink-line pt-8">
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-wider2 text-bone-dim">Direct</dt>
-              <dd className="mt-1.5 text-[15px]">book@propertyanimations.studio</dd>
+          {/* Live price echo — reassurance before they commit */}
+          {form.package === 'one-off' && selectedTier && (
+            <div className="reveal mt-10 border border-ink p-7">
+              <div className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">
+                Your price — {selectedTier.label}
+              </div>
+              <div className="display mt-3 text-[clamp(2.4rem,5vw,3.4rem)]">£{selectedTier.price}</div>
+              <p className="mt-3 text-[13px] leading-[1.5] text-ink-dim">
+                One walkthrough video. Paid once, no subscription.
+              </p>
             </div>
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-wider2 text-bone-dim">Studio</dt>
-              <dd className="mt-1.5 text-[15px]">Unit 4, Bermondsey Works, London SE16</dd>
-            </div>
-          </dl>
+          )}
         </div>
 
         <div className="lg:col-span-7">
@@ -120,7 +118,6 @@ export default function Booking() {
                 required
                 value={form.name}
                 onChange={update('name')}
-                placeholder="Jane Okafor"
               />
             </div>
 
@@ -135,7 +132,6 @@ export default function Booking() {
                 required
                 value={form.email}
                 onChange={update('email')}
-                placeholder="jane@agency.co.uk"
               />
             </div>
 
@@ -150,7 +146,6 @@ export default function Booking() {
                 required
                 value={form.property}
                 onChange={update('property')}
-                placeholder="14 Ashgrove Terrace, Bristol BS6"
               />
             </div>
 
@@ -173,34 +168,49 @@ export default function Booking() {
             </div>
 
             <div>
-              <label className="field-label" htmlFor="package">
-                Package interest
+              <label className="field-label" htmlFor="floorArea">
+                Floor area — sets the price
               </label>
-              <select id="package" className="field" value={form.package} onChange={update('package')}>
-                {PRICING.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} — {p.price}/mo
+              <select id="floorArea" className="field" value={form.floorArea} onChange={update('floorArea')}>
+                {ONE_OFF_TIERS.map((t) => (
+                  <option key={t.label} value={t.label}>
+                    {t.label} — £{t.price}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="md:col-span-2">
-              <label className="field-label" htmlFor="shootDate">
-                Preferred shoot date
+              <label className="field-label" htmlFor="package">
+                What do you want
+              </label>
+              <select id="package" className="field" value={form.package} onChange={update('package')}>
+                <option value="one-off">One video — priced by floor area</option>
+                {PRICING.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} — {p.price}/mo, {p.volume} videos a month
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="field-label" htmlFor="photoLink">
+                Link to your photos
               </label>
               <input
-                id="shootDate"
+                id="photoLink"
                 className="field"
-                type="date"
-                value={form.shootDate}
-                onChange={update('shootDate')}
+                type="url"
+                placeholder="Dropbox, Google Drive, WeTransfer, or your listing URL"
+                value={form.photoLink}
+                onChange={update('photoLink')}
               />
             </div>
 
             <div className="md:col-span-2">
               <label className="field-label" htmlFor="message">
-                Message
+                Anything else
               </label>
               <textarea
                 id="message"
@@ -208,7 +218,6 @@ export default function Booking() {
                 rows={3}
                 value={form.message}
                 onChange={update('message')}
-                placeholder="Access details, deadline, anything specific you need in the cut."
               />
             </div>
 
@@ -216,15 +225,14 @@ export default function Booking() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="btn-acid transition-transform hover:scale-[1.03] disabled:opacity-60"
+                className="btn-gold transition-transform hover:scale-[1.03] disabled:opacity-60"
               >
-                {status === 'sending' ? 'Sending…' : 'Request a slot'}
+                {status === 'sending' ? 'Sending…' : 'Order my video'}
               </button>
 
-              <p className="font-mono text-[10px] uppercase tracking-wider2 text-bone-dim" role="status">
-                {status === 'sent' && <span className="text-acid">Received — we'll reply within 4 working hours.</span>}
-                {status === 'error' && <span className="text-acid">Something broke. Email us directly.</span>}
-                {status === 'idle' && 'Reply within 4 working hours'}
+              <p className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim" role="status">
+                {status === 'sent' && <span className="text-gold-deep">Received — we'll be in touch.</span>}
+                {status === 'error' && <span className="text-gold-deep">Something broke. Try again.</span>}
                 {status === 'sending' && 'Sending…'}
               </p>
             </div>
