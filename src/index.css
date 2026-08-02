@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --acid: #ccff02;
+    --ink: #0a0a0b;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Lenis drives scrolling; native smooth would fight it. */
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-ink text-bone font-sans antialiased;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--acid);
+    color: #0a0a0b;
+  }
+
+  /* Hide the native cursor on pointer devices — we draw our own. */
+  @media (hover: hover) and (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor * {
+      cursor: none !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-grid px-6 md:px-10;
+  }
+
+  /* Oversized display type: tight tracking, tight leading, no compromise. */
+  .display {
+    @apply font-display font-extrabold uppercase tracking-tightest;
+    line-height: 0.86;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-wider2 text-bone-dim;
+  }
+
+  .rule {
+    @apply h-px w-full bg-ink-line;
+  }
+
+  .btn-acid {
+    @apply inline-flex items-center justify-center gap-3 bg-acid px-8 py-4 font-mono text-[12px]
+           font-semibold uppercase tracking-wider2 text-ink transition-transform duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-3 border border-ink-mute px-8 py-4 font-mono
+           text-[12px] font-semibold uppercase tracking-wider2 text-bone transition-colors duration-200
+           hover:border-acid hover:text-acid;
+  }
+
+  .field {
+    @apply w-full border-b border-ink-mute bg-transparent py-4 font-sans text-[15px] text-bone
+           outline-none transition-colors duration-200 placeholder:text-bone-dim/60
+           focus:border-acid;
+  }
+
+  .field-label {
+    @apply mb-1 block font-mono text-[10px] uppercase tracking-wider2 text-bone-dim;
+  }
+}
+
+/* Reveal primitive — GSAP flips these on. Kept in CSS so nothing flashes
+   unstyled before ScrollTrigger takes over. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  will-change: transform, opacity;
+}
+
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-line {
+    transform: none !important;
+  }
+}
+
+/* Native select needs help matching the rest of the form. */
+select.field option {
+  background: #101012;
+  color: #f2f0ec;
+}
+
+/* Firefox scrollbar */
+html {
+  scrollbar-color: #2a2a2e #0a0a0b;
+}
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2e;
+}
