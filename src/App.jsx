@@ -11,6 +11,7 @@ import PriceBand from './components/PriceBand'
 import Services from './components/Services'
 import Showreel from './components/Showreel'
 import Portfolio from './components/Portfolio'
+import Stats from './components/Stats'
 import Process from './components/Process'
 import Pricing from './components/Pricing'
 import Booking from './components/Booking'
@@ -77,6 +78,7 @@ export default function App() {
         <Services />
         <Showreel />
         <Portfolio />
+        <Stats />
         <Process />
         <Pricing />
         <Booking />

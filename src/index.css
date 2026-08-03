@@ -29,14 +29,6 @@
     background: var(--gold);
     color: #12110f;
   }
-
-  /* Hide the native cursor on pointer devices — we draw our own. */
-  @media (hover: hover) and (pointer: fine) {
-    body.has-custom-cursor,
-    body.has-custom-cursor * {
-      cursor: none !important;
-    }
-  }
 }
 
 @layer components {

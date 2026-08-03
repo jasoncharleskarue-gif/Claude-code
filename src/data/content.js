@@ -13,6 +13,7 @@
 export const NAV = [
   { label: 'Examples', href: '#portfolio' },
   { label: 'Property types', href: '#services' },
+  { label: 'Why video', href: '#why-video' },
   { label: 'How it works', href: '#process' },
   { label: 'Pricing', href: '#pricing' },
 ]
@@ -122,6 +123,54 @@ export const REEL_CUTS = [
   },
 ]
 
+/**
+ * INDUSTRY statistics — about property video marketing generally, NOT about
+ * PROPERTYANIMATIONS' own results. They are labelled that way on the page and
+ * must stay labelled that way: presenting third-party research as our own
+ * performance is exactly the thing that got stripped out of this site.
+ *
+ * These figures were supplied by the business and are UNSOURCED. Before this
+ * goes in front of customers, attach a citation to each one — advertising
+ * standards (ASA in the UK) expect substantiation for comparative claims.
+ */
+export const STATS = [
+  {
+    value: '74%',
+    title: 'Win more listings',
+    line: 'of homeowners are more likely to list with an agent who uses professional video marketing.',
+  },
+  {
+    value: '403%',
+    title: 'More enquiries',
+    line: 'more enquiries on listings with video than on listings with photography alone.',
+  },
+  {
+    value: '95%',
+    title: 'More calls',
+    line: 'more phone calls from buyers on properties with video walkthroughs.',
+  },
+  {
+    value: '71%',
+    title: 'More offers',
+    line: 'of shoppers would make an offer using only a walkthrough video.',
+  },
+  {
+    value: '9%',
+    title: 'Higher price',
+    line: 'higher sale price on listings marketed with immersive walkthrough assets.',
+  },
+  {
+    value: '68%',
+    title: 'Faster sales',
+    line: 'faster sale than photo-only listings, cutting the seller’s carrying costs.',
+  },
+  {
+    value: '157%',
+    title: 'More traffic',
+    line: 'more organic search traffic to pages with embedded video walkthroughs.',
+  },
+]
+
 // NOTE: no turnaround time is stated anywhere in this flow, because none was
 // supplied. If the business confirms one, add it to step 03 — it is the single
 // most useful thing to put in front of a buyer here.
@@ -178,7 +227,7 @@ export const PRICING = [
     volume: 3,
     volumeLabel: '3 walkthrough videos a month',
     featured: false,
-    features: ['3 videos a month', 'You send the photos, we animate them'],
+    features: ['3 videos a month', 'Any size property — no floor-area limit', 'You send the photos, we animate them'],
     cta: 'Choose Starter',
   },
   {
@@ -190,7 +239,7 @@ export const PRICING = [
     volume: 10,
     volumeLabel: '10 walkthrough videos a month',
     featured: true,
-    features: ['10 videos a month', 'You send the photos, we animate them'],
+    features: ['10 videos a month', 'Any size property — no floor-area limit', 'You send the photos, we animate them'],
     cta: 'Choose Growth',
   },
   {
@@ -204,6 +253,7 @@ export const PRICING = [
     featured: false,
     features: [
       '25 videos a month',
+      'Any size property — no floor-area limit',
       'One professional website for your property',
       'You send the photos, we animate them',
     ],
@@ -222,6 +272,7 @@ export const FOOTER = {
       links: [
         { label: 'Examples', href: '#portfolio' },
         { label: 'Property types', href: '#services' },
+        { label: 'Why video', href: '#why-video' },
         { label: 'How it works', href: '#process' },
         { label: 'Pricing', href: '#pricing' },
       ],

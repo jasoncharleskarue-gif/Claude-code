@@ -23,6 +23,10 @@ export function useSmoothScroll() {
 
     lenis.on('scroll', ScrollTrigger.update)
 
+    // Programmatic scrolls elsewhere (e.g. jumping to the booking form after a
+    // plan is chosen) must go through Lenis — native scrollIntoView fights it.
+    window.__lenis = lenis
+
     const raf = (time) => lenis.raf(time * 1000)
     gsap.ticker.add(raf)
     gsap.ticker.lagSmoothing(0)
@@ -43,6 +47,7 @@ export function useSmoothScroll() {
     return () => {
       document.removeEventListener('click', onClick)
       gsap.ticker.remove(raf)
+      delete window.__lenis
       lenis.destroy()
     }
   }, [])

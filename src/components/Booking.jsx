@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { PRICING, ONE_OFF_TIERS } from '../data/content'
+import { onOfferSelected } from '../lib/selection'
+import { submitEnquiry, ENQUIRY_EMAIL } from '../lib/enquiry'
 
 const PROPERTY_TYPES = [
   'Luxury estate',
@@ -24,51 +26,43 @@ export default function Booking() {
   const scope = useReveal({ stagger: 0.05 })
   const [form, setForm] = useState(EMPTY)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [errorMessage, setErrorMessage] = useState('')
+  const nameRef = useRef(null)
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
 
+  // Choosing a plan or a size up in Pricing pre-fills this form and scrolls here.
+  useEffect(
+    () =>
+      onOfferSelected((offer) => {
+        if (offer.kind === 'plan') {
+          setForm((f) => ({ ...f, package: offer.planId }))
+        } else if (offer.kind === 'one-off') {
+          const tier = ONE_OFF_TIERS[offer.bandIndex]
+          setForm((f) => ({ ...f, package: 'one-off', floorArea: tier ? tier.label : f.floorArea }))
+        }
+        // Land the caret in the first empty field so they can just start typing.
+        window.setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 900)
+      }),
+    []
+  )
+
+  const isSubscription = form.package !== 'one-off'
   const selectedTier = ONE_OFF_TIERS.find((t) => t.label === form.floorArea)
+  const selectedPlan = PRICING.find((p) => p.id === form.package)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('sending')
+    setErrorMessage('')
 
-    // ---------------------------------------------------------------------
-    // PLACEHOLDER SUBMIT HANDLER — no backend is wired up.
-    //
-    // Replace the block below with a real submission. Either works:
-    //
-    //   1. A form service, e.g. Formspree:
-    //        const res = await fetch('https://formspree.io/f/<FORM_ID>', {
-    //          method: 'POST',
-    //          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    //          body: JSON.stringify(form),
-    //        })
-    //        if (!res.ok) throw new Error('Submit failed')
-    //
-    //   2. Your own API route (Vercel / Netlify / Express):
-    //        const res = await fetch('/api/enquiry', {
-    //          method: 'POST',
-    //          headers: { 'Content-Type': 'application/json' },
-    //          body: JSON.stringify(form),
-    //        })
-    //        if (!res.ok) throw new Error('Submit failed')
-    //
-    // Photos: this form collects a LINK to the images rather than uploading
-    // them, because there is no storage behind it. If you want real uploads,
-    // wire an <input type="file"> to S3/R2/Uploadthing and post the keys here.
-    //
-    // Whichever you pick, keep the setStatus('sent') / setStatus('error')
-    // calls so the UI states below still work.
-    // ---------------------------------------------------------------------
     try {
-      // eslint-disable-next-line no-console
-      console.log('[PROPERTYANIMATIONS] enquiry (not submitted — no backend):', form)
-      await new Promise((r) => setTimeout(r, 650))
+      await submitEnquiry(form)
       setStatus('sent')
       setForm(EMPTY)
     } catch (err) {
       setStatus('error')
+      setErrorMessage(err.message)
     }
   }
 
@@ -78,7 +72,7 @@ export default function Booking() {
         <div className="lg:col-span-5">
           <div className="reveal mb-6 flex items-center gap-4">
             <span className="h-1.5 w-1.5 bg-gold" />
-            <span className="eyebrow">Order a video</span>
+            <span className="eyebrow">Send your property</span>
           </div>
 
           <h2 className="reveal display text-[clamp(2.2rem,5.4vw,4.4rem)]">
@@ -88,21 +82,40 @@ export default function Booking() {
           </h2>
 
           <p className="reveal mt-8 max-w-[380px] text-[15px] leading-[1.6] text-ink-dim">
-            Tell us the property size and where the photos are. That's everything we need to start.
+            Drop in a link to your photos — Google Drive, Dropbox, WeTransfer, or the listing page
+            itself. Whatever you already use.
           </p>
 
-          {/* Live price echo — reassurance before they commit */}
-          {form.package === 'one-off' && selectedTier && (
-            <div className="reveal mt-10 border border-ink p-7">
-              <div className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">
-                Your price — {selectedTier.label}
-              </div>
-              <div className="display mt-3 text-[clamp(2.4rem,5vw,3.4rem)]">£{selectedTier.price}</div>
-              <p className="mt-3 text-[13px] leading-[1.5] text-ink-dim">
-                One walkthrough video. Paid once, no subscription.
-              </p>
-            </div>
-          )}
+          {/* What they've selected, echoed back before they commit */}
+          <div className="reveal mt-10 border border-ink p-7">
+            {isSubscription && selectedPlan ? (
+              <>
+                <div className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">
+                  {selectedPlan.name} plan
+                </div>
+                <div className="display mt-3 text-[clamp(2.2rem,4.6vw,3.2rem)]">
+                  {selectedPlan.price}
+                  <span className="font-mono text-[13px] font-normal text-ink-dim">/month</span>
+                </div>
+                <p className="mt-3 text-[13px] leading-[1.5] text-ink-dim">{selectedPlan.volumeLabel}.</p>
+                <p className="mt-3 bg-gold-soft px-3 py-2 text-[13px] font-semibold leading-[1.4] text-ink">
+                  No floor-area limit on any video.
+                </p>
+              </>
+            ) : (
+              selectedTier && (
+                <>
+                  <div className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">
+                    One video — {selectedTier.label}
+                  </div>
+                  <div className="display mt-3 text-[clamp(2.2rem,4.6vw,3.2rem)]">£{selectedTier.price}</div>
+                  <p className="mt-3 text-[13px] leading-[1.5] text-ink-dim">
+                    Paid once, no subscription.
+                  </p>
+                </>
+              )
+            )}
+          </div>
         </div>
 
         <div className="lg:col-span-7">
@@ -113,6 +126,7 @@ export default function Booking() {
               </label>
               <input
                 id="name"
+                ref={nameRef}
                 className="field"
                 type="text"
                 required
@@ -149,6 +163,20 @@ export default function Booking() {
               />
             </div>
 
+            <div className="md:col-span-2">
+              <label className="field-label" htmlFor="package">
+                What do you want
+              </label>
+              <select id="package" className="field" value={form.package} onChange={update('package')}>
+                <option value="one-off">One video — priced by floor area</option>
+                {PRICING.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} — {p.price}/mo, {p.volume} videos, any size property
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <div>
               <label className="field-label" htmlFor="propertyType">
                 Property type
@@ -169,26 +197,18 @@ export default function Booking() {
 
             <div>
               <label className="field-label" htmlFor="floorArea">
-                Floor area — sets the price
+                {isSubscription ? 'Floor area (no limit on plans)' : 'Floor area — sets the price'}
               </label>
-              <select id="floorArea" className="field" value={form.floorArea} onChange={update('floorArea')}>
+              <select
+                id="floorArea"
+                className="field"
+                value={form.floorArea}
+                onChange={update('floorArea')}
+                disabled={isSubscription}
+              >
                 {ONE_OFF_TIERS.map((t) => (
                   <option key={t.label} value={t.label}>
-                    {t.label} — £{t.price}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="field-label" htmlFor="package">
-                What do you want
-              </label>
-              <select id="package" className="field" value={form.package} onChange={update('package')}>
-                <option value="one-off">One video — priced by floor area</option>
-                {PRICING.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} — {p.price}/mo, {p.volume} videos a month
+                    {isSubscription ? t.label : `${t.label} — £${t.price}`}
                   </option>
                 ))}
               </select>
@@ -196,16 +216,20 @@ export default function Booking() {
 
             <div className="md:col-span-2">
               <label className="field-label" htmlFor="photoLink">
-                Link to your photos
+                Link to your photos — Drive, Dropbox, WeTransfer or listing URL
               </label>
               <input
                 id="photoLink"
                 className="field"
                 type="url"
-                placeholder="Dropbox, Google Drive, WeTransfer, or your listing URL"
+                required
+                placeholder="https://drive.google.com/…"
                 value={form.photoLink}
                 onChange={update('photoLink')}
               />
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">
+                Make sure the link is set to “anyone with the link can view”
+              </p>
             </div>
 
             <div className="md:col-span-2">
@@ -227,14 +251,17 @@ export default function Booking() {
                 disabled={status === 'sending'}
                 className="btn-gold transition-transform hover:scale-[1.03] disabled:opacity-60"
               >
-                {status === 'sending' ? 'Sending…' : 'Order my video'}
+                {status === 'sending' ? 'Sending…' : 'Send my property'}
               </button>
 
-              <p className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim" role="status">
-                {status === 'sent' && <span className="text-gold-deep">Received — we'll be in touch.</span>}
-                {status === 'error' && <span className="text-gold-deep">Something broke. Try again.</span>}
+              <div className="max-w-[330px] font-mono text-[10px] uppercase leading-[1.6] tracking-wider2 text-ink-dim" role="status">
+                {status === 'sent' && (
+                  <span className="text-gold-deep">Sent. We’ll reply to the email you gave us.</span>
+                )}
+                {status === 'error' && <span className="text-ink">{errorMessage}</span>}
+                {status === 'idle' && `Goes straight to ${ENQUIRY_EMAIL}`}
                 {status === 'sending' && 'Sending…'}
-              </p>
+              </div>
             </div>
           </form>
         </div>

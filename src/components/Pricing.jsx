@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { ONE_OFF_TIERS, PRICING } from '../data/content'
 import { startOneOffCheckout, startPlanCheckout } from '../lib/checkout'
+import { selectOffer } from '../lib/selection'
 
 /** Price ÷ videos. Arithmetic on the client's own numbers, not a claim. */
 function perVideo(plan) {
@@ -51,8 +52,10 @@ export default function Pricing() {
               or <span className="text-gold-deep">buy them monthly.</span>
             </h2>
           </div>
-          <p className="reveal max-w-[320px] text-[15px] leading-[1.55] text-ink-dim">
-            One-off videos are priced by floor area. Monthly plans work out cheaper per video.
+          <p className="reveal max-w-[330px] text-[15px] leading-[1.55] text-ink-dim">
+            One-off videos are priced by floor area. Monthly plans aren't —{' '}
+            <span className="font-semibold text-ink">any size property, no surcharge</span> — and they
+            work out cheaper per video.
           </p>
         </div>
 
@@ -135,9 +138,12 @@ export default function Pricing() {
                 </p>
               )}
 
-              {!error && tier.price > cheapestPerVideo && (
+              {!error && (
                 <p className="mt-4 font-mono text-[10px] uppercase leading-[1.6] tracking-wider2 text-ink/70">
-                  {cheapestPlan.name} plan works out at {perVideo(cheapestPlan)} a video
+                  Monthly plans have no floor-area limit
+                  {tier.price > cheapestPerVideo
+                    ? ` — ${cheapestPlan.name} works out at ${perVideo(cheapestPlan)} a video`
+                    : ''}
                 </p>
               )}
             </div>
@@ -188,6 +194,18 @@ export default function Pricing() {
                 {plan.volumeLabel}
               </p>
 
+              {/* The single biggest reason to subscribe rather than buy one-off */}
+              <div
+                className={`mt-5 flex items-start gap-3 px-4 py-3 ${
+                  plan.featured ? 'bg-gold text-ink' : 'bg-gold-soft text-ink'
+                }`}
+              >
+                <span className="mt-[6px] h-1 w-1 shrink-0 bg-ink" />
+                <span className="text-[13px] font-semibold leading-[1.4]">
+                  Any size property — no floor-area limit, no size surcharge.
+                </span>
+              </div>
+
               <div className={`my-8 h-px w-full ${plan.featured ? 'bg-paper/20' : 'bg-paper-line'}`} />
 
               <ul className="flex flex-1 flex-col gap-3.5">
@@ -201,15 +219,26 @@ export default function Pricing() {
                 ))}
               </ul>
 
+              {/* Primary action sends them to the form with this plan already
+                  chosen — we need the property details and photos either way. */}
               <button
-                onClick={buy(plan.id, () => startPlanCheckout(plan.id))}
-                disabled={pending === plan.id}
-                className={`mt-10 inline-flex items-center justify-center px-8 py-4 font-mono text-[12px] font-semibold uppercase tracking-wider2 transition-transform duration-200 hover:scale-[1.02] disabled:opacity-60 ${
+                onClick={() => selectOffer({ kind: 'plan', planId: plan.id })}
+                className={`mt-10 inline-flex items-center justify-center px-8 py-4 font-mono text-[12px] font-semibold uppercase tracking-wider2 transition-transform duration-200 hover:scale-[1.02] ${
                   plan.featured ? 'bg-gold text-ink' : 'border border-ink text-ink hover:bg-ink hover:text-paper'
                 }`}
                 data-cursor="Start"
               >
-                {pending === plan.id ? 'Opening checkout…' : plan.cta}
+                {plan.cta}
+              </button>
+
+              <button
+                onClick={buy(plan.id, () => startPlanCheckout(plan.id))}
+                disabled={pending === plan.id}
+                className={`mt-3 font-mono text-[10px] uppercase tracking-wider2 underline underline-offset-4 transition-colors disabled:opacity-60 ${
+                  plan.featured ? 'text-paper/50 hover:text-gold' : 'text-ink-dim hover:text-gold-deep'
+                }`}
+              >
+                {pending === plan.id ? 'Opening checkout…' : 'Or subscribe now'}
               </button>
             </div>
           ))}

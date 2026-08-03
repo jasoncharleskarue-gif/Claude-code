@@ -28,6 +28,9 @@ export default function Showreel() {
   const accentLine = useRef(null)
   const bgPlate = useRef(null)
 
+  const scrollBar = useRef(null)
+  const scrollHint = useRef(null)
+
   const [active, setActive] = useState(0)
   const [cutProgress, setCutProgress] = useState(0)
   const activeRef = useRef(0)
@@ -56,6 +59,17 @@ export default function Showreel() {
           pinSpacing: false,
           scrub: 0.6,
           anticipatePin: 1,
+          // While the stage is pinned the page looks frozen, so the section has
+          // to prove it is still moving: a progress bar that tracks the pin, and
+          // a hint that fades out once the user is clearly scrolling.
+          onUpdate: (self) => {
+            if (scrollBar.current) {
+              scrollBar.current.style.transform = `scaleX(${self.progress})`
+            }
+            if (scrollHint.current) {
+              scrollHint.current.style.opacity = self.progress > 0.55 ? '0' : '1'
+            }
+          },
         },
       })
 
@@ -125,7 +139,9 @@ export default function Showreel() {
   const cut = REEL_CUTS[active]
 
   return (
-    <section id="showreel" ref={section} className="relative h-[440vh] bg-paper">
+    // Shorter than it was: the pin should feel like a beat, not a hostage
+    // situation. ~2.2 screens of scroll still lets the reel run.
+    <section id="showreel" ref={section} className="relative h-[320vh] bg-paper">
       <div className="reel-stage sticky top-0 h-screen w-full overflow-hidden bg-paper">
         <img
           ref={bgPlate}
@@ -187,11 +203,54 @@ export default function Showreel() {
           style={{ transform: 'scaleX(0)', top: '34%' }}
         />
 
+        {/* --- Scroll affordances -------------------------------------------
+            The stage is pinned, so the page appears stuck. These two elements
+            are the only things telling the user their scrolling is working. */}
+
+        {/* Progress through the pin, top of the viewport, always on top */}
+        <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-ink/10">
+          <div
+            ref={scrollBar}
+            className="h-full origin-left bg-gold"
+            style={{ transform: 'scaleX(0)' }}
+          />
+        </div>
+
+        {/* "Keep scrolling" — fades once they clearly are */}
+        <div
+          ref={scrollHint}
+          className="pointer-events-none absolute inset-x-0 bottom-7 z-40 flex justify-center transition-opacity duration-300"
+        >
+          <span className="flex items-center gap-3 border border-ink/10 bg-paper px-5 py-3 font-mono text-[10px] font-semibold uppercase tracking-wider2 text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)]">
+            Keep scrolling
+            <svg
+              width="10"
+              height="14"
+              viewBox="0 0 10 14"
+              fill="none"
+              aria-hidden="true"
+              style={{ animation: 'reel-nudge 1.4s ease-in-out infinite' }}
+            >
+              <path d="M5 0v12M1 8l4 4 4-4" stroke="#8A6B14" strokeWidth="1.6" />
+            </svg>
+          </span>
+        </div>
+
+        <style>{`
+          @keyframes reel-nudge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(3px); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            [style*="reel-nudge"] { animation: none !important; }
+          }
+        `}</style>
+
         {/* Chrome that only belongs on the full-bleed state */}
         <div className="reel-chrome pointer-events-none absolute inset-0 z-30 opacity-0">
           {/* Data card, bottom-left. Cuts out and in with the footage. */}
           <div className="absolute bottom-9 left-6 w-[min(430px,78vw)] md:left-10">
-            <div className="border-l-2 border-gold bg-paper/92 py-4 pl-5 pr-4 backdrop-blur-sm">
+            <div className="border-l-2 border-gold bg-paper py-4 pl-5 pr-4 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)]">
               <div className="flex items-baseline gap-4">
                 <span className="font-mono text-[13px] font-semibold leading-none text-gold-deep">
                   {cut.cut}
@@ -209,7 +268,7 @@ export default function Showreel() {
             {/* Position within the current cut — driven by the video clock */}
             <div className="mt-3 flex items-center gap-2">
               {REEL_TIMESTAMPS.map((_, i) => (
-                <div key={i} className="h-[2px] flex-1 bg-paper/70">
+                <div key={i} className="h-[2px] flex-1 bg-paper">
                   <div
                     className="h-full bg-gold"
                     style={{
@@ -222,7 +281,7 @@ export default function Showreel() {
           </div>
 
           <div className="absolute bottom-9 right-6 hidden text-right md:block md:right-10">
-            <div className="bg-paper/92 px-3 py-2 backdrop-blur-sm">
+            <div className="bg-paper px-3 py-2 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)]">
               <div className="font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">Runtime</div>
               <div className="display mt-1 text-[24px] text-ink">{REEL_DURATION.toFixed(1)}s</div>
             </div>

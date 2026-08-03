@@ -15,7 +15,9 @@ export default function Cursor() {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     if (!fine) return
     setEnabled(true)
-    document.body.classList.add('has-custom-cursor')
+    // The native cursor stays visible. Hiding it and drawing our own left
+    // laptop users with nothing they could see against a white page — the ring
+    // below is decoration that trails the real pointer, never a replacement.
 
     const xTo = gsap.quickTo(dot.current, 'x', { duration: 0.08, ease: 'power3' })
     const yTo = gsap.quickTo(dot.current, 'y', { duration: 0.08, ease: 'power3' })
@@ -64,7 +66,6 @@ export default function Cursor() {
     document.addEventListener('mouseenter', onEnter)
 
     return () => {
-      document.body.classList.remove('has-custom-cursor')
       window.removeEventListener('mousemove', onMove)
       window.removeEventListener('mouseover', onOver)
       window.removeEventListener('mousedown', onDown)
@@ -78,14 +79,16 @@ export default function Cursor() {
 
   return (
     <>
+      {/* Sits under the real cursor, so it reads as a highlight rather than a
+          replacement. z-index stays below the nav and any overlay. */}
       <div
         ref={dot}
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-deep"
+        className="pointer-events-none fixed left-0 top-0 z-[40] h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold"
         style={{ transform: 'translate(-50%, -50%)' }}
       />
       <div
         ref={ring}
-        className="pointer-events-none fixed left-0 top-0 z-[100] flex h-10 w-10 items-center justify-center rounded-full border border-paper-mute"
+        className="pointer-events-none fixed left-0 top-0 z-[40] flex h-10 w-10 items-center justify-center rounded-full border-2 border-gold/70"
         style={{ transform: 'translate(-50%, -50%)', marginLeft: -20, marginTop: -20 }}
       >
         <span
