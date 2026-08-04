@@ -178,7 +178,7 @@ export const PROCESS = [
   {
     step: '01',
     title: 'Send the photos',
-    body: 'Upload the listing images you already have. The more of the property they cover, the more the animation can show.',
+    body: 'Or just send your listing link — if the photos you want used are already on Rightmove, Zoopla or wherever you listed, there is nothing to upload.',
   },
   {
     step: '02',

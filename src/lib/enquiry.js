@@ -10,7 +10,7 @@
  * than the mechanism being elegant.
  */
 
-export const ENQUIRY_EMAIL = 'propertyanimations@gmail.com'
+export const ENQUIRY_EMAIL = 'jasoncharleskarue@gmail.com'
 export const ENQUIRY_ENDPOINT = '/api/enquiry'
 
 const PACKAGE_LABELS = {

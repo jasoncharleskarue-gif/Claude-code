@@ -81,10 +81,22 @@ export default function Booking() {
             <span className="text-gold-deep">Get the video.</span>
           </h2>
 
-          <p className="reveal mt-8 max-w-[380px] text-[15px] leading-[1.6] text-ink-dim">
-            Drop in a link to your photos — Google Drive, Dropbox, WeTransfer, or the listing page
-            itself. Whatever you already use.
+          <p className="reveal mt-8 max-w-[400px] text-[15px] leading-[1.6] text-ink-dim">
+            Drop in a link to your photos — Google Drive, Dropbox, WeTransfer, whatever you already
+            use.
           </p>
+
+          {/* The thing most people don't realise they can skip */}
+          <div className="reveal mt-6 max-w-[400px] border-l-2 border-gold bg-gold-soft px-5 py-4">
+            <p className="text-[15px] font-semibold leading-[1.45] text-ink">
+              Already listed? Just send the listing link.
+            </p>
+            <p className="mt-2 text-[14px] leading-[1.55] text-ink-dim">
+              If your property is up on Rightmove, Zoopla, OnTheMarket, Realtor or anywhere else, and
+              the photos you want used are already on that page — paste the link and you're done.
+              Nothing to upload, nothing to gather.
+            </p>
+          </div>
 
           {/* What they've selected, echoed back before they commit */}
           <div className="reveal mt-10 border border-ink p-7">
@@ -216,19 +228,20 @@ export default function Booking() {
 
             <div className="md:col-span-2">
               <label className="field-label" htmlFor="photoLink">
-                Link to your photos — Drive, Dropbox, WeTransfer or listing URL
+                Your listing link — or a link to your photos
               </label>
               <input
                 id="photoLink"
                 className="field"
                 type="url"
                 required
-                placeholder="https://drive.google.com/…"
+                placeholder="Rightmove / Zoopla listing URL, or a Drive or Dropbox link"
                 value={form.photoLink}
                 onChange={update('photoLink')}
               />
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-wider2 text-ink-dim">
-                Make sure the link is set to “anyone with the link can view”
+              <p className="mt-2 font-mono text-[10px] uppercase leading-[1.6] tracking-wider2 text-ink-dim">
+                A listing URL is enough if it already shows the photos you want used. Sharing links
+                must be set to “anyone with the link can view”.
               </p>
             </div>
 

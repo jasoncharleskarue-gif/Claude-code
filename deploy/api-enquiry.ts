@@ -12,7 +12,7 @@ import process from "node:process";
  * verified, Resend's shared onboarding sender works for testing.
  */
 
-const ENQUIRY_TO = "propertyanimations@gmail.com";
+const ENQUIRY_TO = "jasoncharleskarue@gmail.com";
 const FROM_ADDRESS = "PROPERTYANIMATIONS <onboarding@resend.dev>";
 const RESEND_API = "https://api.resend.com/emails";
 

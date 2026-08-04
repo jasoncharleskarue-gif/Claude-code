@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { ONE_OFF_TIERS, PRICING } from '../data/content'
-import { startOneOffCheckout, startPlanCheckout } from '../lib/checkout'
+import { startOneOffCheckout } from '../lib/checkout'
 import { selectOffer } from '../lib/selection'
 
 /** Price ÷ videos. Arithmetic on the client's own numbers, not a claim. */
@@ -231,15 +231,6 @@ export default function Pricing() {
                 {plan.cta}
               </button>
 
-              <button
-                onClick={buy(plan.id, () => startPlanCheckout(plan.id))}
-                disabled={pending === plan.id}
-                className={`mt-3 font-mono text-[10px] uppercase tracking-wider2 underline underline-offset-4 transition-colors disabled:opacity-60 ${
-                  plan.featured ? 'text-paper/50 hover:text-gold' : 'text-ink-dim hover:text-gold-deep'
-                }`}
-              >
-                {pending === plan.id ? 'Opening checkout…' : 'Or subscribe now'}
-              </button>
             </div>
           ))}
         </div>
